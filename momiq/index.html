@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panda Momiq karrasi</title>
+<meta name="claude:search" content="Birinchi sinf oʻquvchisi uchun animatsiyali koʻpaytirish oʻyini. Doʻppili panda bolakay Momiq olma daraxtiga zarba beradi, har zarbada savatga teng sondagi olma tushadi, bola jamini topadi va belbogʻ yutadi. Tong pallasidagi togʻlar, 1 dan 5 gacha karra jadvali. Multiplication game for first grade.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#3a1550;--belt:#fff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:#5fae3f;color:var(--ink);font:18px/1.4 Andika,"Trebuchet MS",Verdana,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+button{font:inherit;font-weight:700;color:var(--ink);border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid #3a1550;outline-offset:3px}
+.sky{background:linear-gradient(#ff8f73,#ffd48a);position:relative;padding-top:14px}
+header{padding:0 max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.1;margin:0}
+#lv{display:flex;gap:8px}
+#lv button{width:48px;height:48px;border-radius:50%;background:#fff;font-size:22px;position:relative}
+#lv button[aria-pressed=true]{background:var(--ink);color:#fff}
+#lv button.d::after{content:"";position:absolute;left:4px;right:4px;bottom:-5px;height:9px;border-radius:5px;background:var(--c);border:2px solid var(--ink)}
+#say{margin:14px max(4vw,16px) 0;font-size:clamp(19px,3vw,25px);font-weight:700;text-align:center;min-height:2.8em;display:grid;place-items:center}
+#sc{display:block;width:100%;height:clamp(230px,40vh,400px)}
+.far{position:absolute;left:0;bottom:0;width:100%;height:62%}
+#sc{position:relative}
+/* panda harakati */
+#hero,#body,#tree,#leg,#lid{transform-box:fill-box}
+#hero{transform-origin:50% 100%}
+#body{transform-origin:50% 100%;animation:br 2.4s ease-in-out infinite}
+#leg{transform-origin:15% 12%}
+#tree{transform-origin:50% 100%}
+#lid{animation:bl 4s infinite}
+@keyframes br{50%{transform:scale(1.02,.975)}}
+@keyframes bl{0%,94%,100%{opacity:0}96%,98%{opacity:1}}
+#say,#eq{text-wrap:balance}
+main{padding:0 max(4vw,16px) 24px;width:100%;max-width:900px;margin-inline:auto;flex:1}
+#bk{display:flex;justify-content:center;gap:2%;margin-top:-6px}
+.k{width:18.4%;max-width:130px;position:relative;padding-top:4px;opacity:.55;transition:opacity .3s}
+.k.f{opacity:1}
+.ap{display:flex;flex-wrap:wrap-reverse;justify-content:center;aspect-ratio:1.55;padding:0 6%;align-content:flex-start;margin-bottom:-14%}
+.ap svg{width:31%;flex:none}
+.k>svg{display:block;width:100%;position:relative}
+.k i{position:absolute;left:50%;bottom:2px;translate:-50%;font-style:normal;font-weight:700;font-size:clamp(18px,3.4vw,26px);line-height:1.5;min-width:1.5em;text-align:center;border-radius:1em;background:#fff}
+#eq{font-size:clamp(44px,9vw,68px);line-height:1.1;font-weight:700;text-align:center;margin:12px 0 10px}
+#act{display:flex;justify-content:center;gap:14px;min-height:88px}
+#act button{min-height:80px;border-radius:24px;background:#fff;font-size:36px;flex:0 1 130px;box-shadow:0 6px 0 #2f6b22}
+#act button:active{translate:0 4px;box-shadow:0 2px 0 #2f6b22}
+#act button.go{background:#e02f3c;color:#fff;font-size:28px;flex:0 1 300px;box-shadow:0 6px 0 #8e1524}
+#act button.go:active{box-shadow:0 2px 0 #8e1524}
+#act button:disabled{opacity:.4;box-shadow:none;cursor:default}
+#tb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:20px}
+#tb div{background:#3d7f2b;color:#fff;border-radius:12px;text-align:center;padding:6px 2px;font-weight:700;font-size:clamp(14px,2.6vw,20px);white-space:nowrap}
+#tb .y{background:#ffe07a;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ol" viewBox="0 0 40 40"><path d="M20 11C10 5 2 12 4 23c2 10 9 16 16 13 7 3 14-3 16-13 2-11-6-18-16-12z" fill="#e02f3c"/><path d="M36 23c-2 10-9 16-16 13-4 2-8 0-11-3 12 2 20-6 22-21 4 2 6 6 5 11z" fill="#a81b2d"/><path d="M20 12q0-7 4-10" stroke="#5a3216" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M23 7q7-6 12-1-6 6-12 1z" fill="#3d8f2f"/><ellipse cx="12" cy="18" rx="3" ry="5" fill="#ff9c9c" transform="rotate(25 12 18)"/></symbol>
+<symbol id="sv" viewBox="0 0 120 64"><path d="M8 12h104l-12 44q-2 6-9 6H29q-7 0-9-6z" fill="#c98438"/><path d="M112 12 100 56q-2 6-9 6H70q22-14 24-50z" fill="#9c5f22"/><path d="M14 28h92M18 43h84" stroke="#7d4917" stroke-width="3"/><rect x="2" y="4" width="116" height="13" rx="6.500" fill="#e8ab5c"/></symbol>
+</defs></svg>
+
+<div class="sky">
+<header><h1>Panda Momiq karrasi</h1><div id="lv" role="group" aria-label="Nechtadan olma"></div></header>
+<p id="say" aria-live="polite"></p>
+<svg class="far" viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 170Q80 60 150 120T300 60Q350 20 410 90T560 70Q640 10 700 90T800 110V300H0z" fill="#f07d78"/><path d="M0 230Q100 120 210 180T430 150Q520 90 620 170T800 160V300H0z" fill="#b9527b"/><path d="M0 262Q200 215 400 248T800 236V300H0z" fill="#5fae3f"/></svg>
+<svg id="sc" viewBox="0 0 440 280" role="img" aria-label="Panda Momiq olma daraxti yonida turibdi">
+<g id="tree"><path d="M302 270q14-50 8-120h34q-4 72 14 120z" fill="#7a431d"/><path d="M328 270q8-60 4-120h12q-4 72 14 120z" fill="#552b10"/>
+<path d="M240 118q-22-44 22-62 12-46 62-40 48-14 66 30 44 14 28 58-6 44-54 40-28 24-60 6-50 14-64-32z" fill="#3d8f2f"/><path d="M418 104q-6 44-54 40-28 24-60 6-34 10-52-10 60 14 98-14 36-24 40-80 42 14 28 58z" fill="#2a6d25"/><g id="crown"></g></g>
+<ellipse cx="130" cy="268" rx="62" ry="8" fill="#2f6b22" opacity=".6"/>
+<g id="hero"><g id="body">
+<path d="M88 222h28v34q0 9-9 9H82q-8 0-8-8t8-8h6z" fill="#1d1526"/>
+<path d="M78 172q50-24 88 0 14 32 0 60-46 14-90 0-12-30 2-60z" fill="#1f8f96"/><path d="M78 172q-14 30-2 60 16 5 34 6-22-30-10-74-12 2-22 8z" fill="#136a72"/>
+<path d="M110 162l20 36 22-36z" fill="#fff"/>
+<g id="leg"><path d="M128 220h30v32h10q9 0 9 7t-9 7h-31q-9 0-9-9z" fill="#2b2135"/></g>
+<path d="M73 204q50 12 97 0v13q-48 12-96 0z" fill="var(--belt)" stroke="#3a1550" stroke-width="2"/><path d="M128 211l-10 26 11 3 6-20 8 19 10-5-12-23z" fill="var(--belt)" stroke="#3a1550" stroke-width="2"/>
+<path d="M90 184q-22 10-14 28" stroke="#26a3aa" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="78" cy="215" r="10" fill="#2b2135"/>
+<path d="M152 184q20 6 26-10" stroke="#26a3aa" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="181" cy="168" r="11" fill="#2b2135"/>
+<circle cx="86" cy="80" r="18" fill="#2b2135"/><circle cx="86" cy="81" r="9" fill="#ff9fb0"/><circle cx="176" cy="80" r="18" fill="#2b2135"/><circle cx="176" cy="81" r="9" fill="#ff9fb0"/>
+<path d="M72 120q0-52 60-52t62 52q0 50-62 50t-60-50z" fill="#fff"/><path d="M72 120q0-28 20-41-10 50 42 91-62 0-62-50z" fill="#e6dcec"/>
+<ellipse cx="116" cy="116" rx="15" ry="18" fill="#2b2135" transform="rotate(24 116 116)"/><ellipse cx="164" cy="116" rx="14" ry="18" fill="#2b2135" transform="rotate(-24 164 116)"/>
+<circle cx="119" cy="115" r="8.500" fill="#fff"/><circle cx="162" cy="115" r="8.500" fill="#fff"/><circle cx="121" cy="116" r="5.500" fill="#1d1526"/><circle cx="164" cy="116" r="5.500" fill="#1d1526"/><circle cx="123" cy="113" r="2" fill="#fff"/><circle cx="166" cy="113" r="2" fill="#fff"/>
+<g id="lid" opacity="0" fill="#2b2135"><circle cx="119" cy="115" r="9.500"/><circle cx="162" cy="115" r="9.500"/></g>
+<circle cx="98" cy="142" r="9" fill="#ffb3bd"/><circle cx="178" cy="141" r="8" fill="#ffb3bd"/>
+<path d="M133 131q8-5 16 0-2 9-8 9t-8-9z" fill="#1d1526"/><path d="M129 145q12 12 24 0" stroke="#1d1526" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M100 78q2-32 32-32t34 32q-32-12-66 0z" fill="#22143a"/><path d="M99 80q34-13 68 0l1-9q-34-13-70 0z" fill="#fff"/><path d="M117 64q7-12 14 0-7 5-14 0zm20 0q7-11 13 1-7 4-13-1z" fill="#fff"/>
+</g></g></svg>
+</div>
+<main>
+<div id="bk"></div><div id="eq"></div><div id="act"></div><div id="tb" aria-label="Topilgan javoblar"></div>
+</main>
+<script>{
+const $=i=>document.getElementById(i),R=n=>Array.from({length:n},(_,i)=>i+1);
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const BELT=[['oq','#fff'],['sariq','#ffd23f'],['zargʻaldoq','#ff8a1f'],['yashil','#4fc04a'],['koʻk','#3b6fe0'],['qizil','#e02f3c']];
+const apple='<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ol"/></svg>';
+const SPOT=[[268,82],[346,96],[306,48],[372,56],[308,108]];
+
+const start=d=>{
+  // b — nechtadan, a — necha marta, k — berilgan zarba, won — tugatilgan karralar
+  const s=Object.assign({b:2,a:1,k:0,ph:'kick',bad:[],opt:[],won:[]},d?.s);
+  let busy=false,run=0;
+  const act=(t,f)=>{$('act').innerHTML=`<button class="go" id="go">${t}</button>`;$('go').onclick=f};
+  const anim=(e,f,o)=>calm.matches?null:e.animate(f,{duration:600,easing:'ease-in-out',...o});
+  const crown=n=>$('crown').innerHTML=SPOT.slice(0,n).map(([x,y])=>`<use href="#ol" x="${x-15}" y="${y-15}" width="30" height="30"/>`).join('');
+  const badge=n=>[...$('bk').children].forEach((e,i)=>{const t=e.querySelector('i');t.hidden=i>=n;t.textContent=(i+1)*s.b});
+  const draw=()=>{
+    const {a,b,k,ph,won}=s,sum=a*b,done=ph==='done';
+    document.documentElement.style.setProperty('--belt',BELT[won.length][1]);
+    $('lv').innerHTML=R(5).map(n=>`<button data-n="${n}" aria-pressed="${n===b}" aria-label="${n} tadan olma" class="${won.includes(n)?'d':''}" style="--c:${BELT[won.indexOf(n)+1][1]}">${n}</button>`).join('');
+    $('bk').innerHTML=R(a).map(i=>`<div class="k ${i<=k?'f':''}"><div class="ap">${i<=k?apple.repeat(b):''}</div><svg viewBox="0 0 120 64" aria-hidden="true"><use href="#sv"/></svg><i hidden></i></div>`).join('');
+    crown(k<a||ph!=='kick'?b:0);
+    $('eq').textContent=`${a} × ${b} = ${ph==='ok'||done?sum:'?'}`;
+    $('tb').innerHTML=R(5).map(i=>{const y=i<a||ph==='ok'||done;const v=y&&i<=a;return `<div class="${v?'y':''}">${i}×${b}=${v?i*b:'?'}</div>`}).join('');
+    if(ph==='kick'){
+      $('say').textContent=k?`${k} marta urdim. Yana ur!`:`${a} marta ur! Har safar ${b} ta olma tushadi.`;
+      act('Zarba!',kick);
+    }else if(ph==='ask'){
+      $('say').textContent=s.bad.length?`Birga sanaymiz: ${R(a).map(i=>i*b).join(', ')}`:'Jami nechta olma?';
+      $('act').innerHTML=s.opt.map(v=>`<button data-v="${v}" ${s.bad.includes(v)?'disabled':''}>${v}</button>`).join('');
+      if(s.bad.length)badge(a);
+    }else if(ph==='ok'){
+      $('say').textContent=`Toʻgʻri! ${a} marta ${b} — ${sum}.`;badge(a);act('Davom etamiz',next);
+    }else{
+      const all=won.length>4;badge(a);
+      $('say').textContent=all?'Barakalla, polvon! Hamma karrani bilasan!':`Barakalla! Senga ${BELT[won.length][0]} belbogʻ!`;
+      act(all?'Boshidan oʻynash':'Keyingi karra',()=>{if(all)s.won=[];const left=R(5).filter(n=>!s.won.includes(n));level(all?2:left.find(n=>n>s.b)??left[0])});
+    }
+  };
+  const round=a=>{Object.assign(s,{a,k:0,ph:'kick',bad:[],opt:[]})};
+  const level=b=>{run++;busy=false;s.b=b;round(1);draw()};
+  const cheer=()=>anim($('hero'),[{translate:'0 0'},{translate:'0 -46px',rotate:'180deg'},{translate:'0 0',rotate:'360deg'}],{duration:800});
+  const kick=()=>{
+    if(busy)return;busy=true;const id=run,quick=calm.matches;
+    $('go').disabled=true;
+    anim($('hero'),[{translate:'0 0'},{translate:'-14px 0',rotate:'6deg',offset:.25},{translate:'74px -22px',rotate:'-14deg',offset:.5},{translate:'74px -22px',rotate:'-14deg',offset:.6},{translate:'0 0'}],{duration:850});
+    anim($('leg'),[{rotate:'0deg',translate:'0 0'},{rotate:'0deg',translate:'0 0',offset:.25},{rotate:'-78deg',translate:'26px 0',offset:.5},{rotate:'-78deg',translate:'26px 0',offset:.6},{rotate:'0deg',translate:'0 0'}],{duration:850});
+    setTimeout(()=>{ if(id!==run)return;
+      anim($('tree'),[{rotate:'0deg'},{rotate:'4deg'},{rotate:'-3deg'},{rotate:'2deg'},{rotate:'0deg'}],{duration:500});
+      const from=[...$('crown').children].map(e=>e.getBoundingClientRect());
+      s.k++;
+      const last=s.k===s.a;
+      draw();$('go').disabled=true;$('go').onclick=null;crown(0);
+      $('say').textContent=`${s.k} marta!`;
+      [...$('bk').children[s.k-1].querySelectorAll('.ap svg')].forEach((e,i)=>{const r=e.getBoundingClientRect(),f=from[i];
+        if(f)anim(e,[{translate:`${f.x-r.x}px ${f.y-r.y}px`},{translate:'0 0',offset:.8},{translate:'0 -8px',offset:.9},{translate:'0 0'}],{duration:650+i*90,easing:'ease-in',fill:'backwards'})});
+      if(last){const t=s.a*s.b,o=new Set([t]);for(const w of [t+s.b,t-s.b,t+1,t+2,t-1])if(w>0&&o.size<3)o.add(w);
+        s.opt=[...o].sort(()=>Math.random()-.5);s.ph='ask'}
+      setTimeout(()=>{if(id!==run)return;busy=false;draw();($('go')||$('act').firstChild).focus({preventScroll:true})},quick?300:1150);
+    },quick?0:420)};
+  $('act').addEventListener('click',e=>{const c=e.target.closest('[data-v]');if(!c||s.ph!=='ask'||busy)return;
+    const v=+c.dataset.v;
+    if(v===s.a*s.b){s.ph='ok';draw();cheer();$('go').focus({preventScroll:true});return}
+    s.bad.push(v);draw();
+    [...$('bk').children].forEach((e,i)=>anim(e.querySelector('i'),[{scale:0},{scale:1.4},{scale:1}],{delay:i*600,duration:500,fill:'backwards'}));
+    $('act').querySelector('button:not(:disabled)').focus({preventScroll:true})});
+  const next=()=>{if(s.a<5){round(s.a+1);draw()}else{if(!s.won.includes(s.b))s.won.push(s.b);s.ph='done';draw();cheer()}$('go').focus({preventScroll:true})};
+  $('lv').onclick=e=>{const c=e.target.closest('button');if(c){const n=+c.dataset.n;level(n);$('lv').children[n-1].focus()}};
+  draw();
+  window.claude?.hot?.snapshot?.(()=>({s}));
+};
+const h=window.claude?.hot;h?.ready?h.ready(start):start(h?.data??{});
+}</script>
+</body></html>
