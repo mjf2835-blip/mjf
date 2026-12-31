@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anorli koʻpaytirish jadvali</title>
+<meta name="claude:search" content="Birinchi sinf oʻquvchisi uchun koʻpaytirish jadvalini tushuntiruvchi interaktiv dars. Bola laganlardagi anorlarni guruhlab sanaydi, qatorlarni aylantirib koʻradi, 10 × 10 jadval kataklarini bosadi va 10 savolli oʻyin oʻynaydi. Zaʼfaron fon, oq-koʻk laganlar va qizil anorlar. Multiplication table, times tables, karra jadvali.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sun:light-dark(#ffc93c,#16245c);--ink:light-dark(#14286b,#f3f5ff);--paper:light-dark(#fff,#0d1740);--soft:light-dark(#dff3f2,#1d3a6b);--btn:light-dark(#14286b,#ffc93c);--btnink:light-dark(#fff,#14286b);--red:#c81e3a;--sea:light-dark(#0b6f7a,#084a55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--sun);color:var(--ink);font:17px/1.5 Andika,"Trebuchet MS",Verdana,sans-serif;overflow-x:clip}
+section{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+section>*{max-width:1160px;margin-inline:auto}
+h1,h2{font-size:clamp(32px,5vw,46px);line-height:1.1;margin-block:0 10px;text-wrap:balance}
+p{margin-block:0 14px;max-width:62ch}
+section>p{max-width:1160px}
+button{font:inherit;font-weight:700;color:inherit;cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--red);outline-offset:2px}
+.b{background:var(--btn);color:var(--btnink);min-height:48px;padding:8px 20px;border-radius:24px}
+.b.o{background:none;color:inherit;box-shadow:inset 0 0 0 3px currentColor}
+.b[aria-pressed=true]{background:var(--btn);color:var(--btnink);box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* sahna */
+.ctl{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:12px}
+.st{display:flex;align-items:center;gap:8px}
+.st button{width:48px;height:48px;border-radius:50%;background:var(--btn);color:var(--btnink);font-size:28px;line-height:1}
+.st button:disabled{opacity:.3;cursor:default}
+.st output{font-size:36px;font-weight:700;width:1.4em;text-align:center;line-height:1}
+.stage{min-height:min(44vh,400px);display:grid;place-items:center;padding-block:12px}
+.groups{display:flex;flex-wrap:wrap;justify-content:center;width:100%}
+.g{position:relative;display:block;opacity:.62;transition:opacity .2s}
+.g.on{opacity:1}
+.g i{position:absolute;right:2%;top:0;font-style:normal;background:var(--red);color:#fff;border-radius:20px;min-width:1.9em;line-height:1.9;text-align:center;font-size:clamp(14px,2.2vw,20px);display:none}
+.g.on i{display:block}
+.plates .g{width:min(calc(100%/var(--c)),250px);padding:4px}
+.g svg{display:block;width:100%}
+.rows{flex-direction:column;align-items:center;width:auto;flex-wrap:nowrap}
+.rows .g{display:flex;padding:1px 0}
+.rows .g svg{width:var(--s);height:var(--s)}
+.rows .g i{left:calc(100% + 6px);right:auto;top:50%;translate:0 -50%}
+.eq{text-align:center;min-height:118px}
+.eq b{display:block;font-size:clamp(40px,8vw,68px);line-height:1.1}
+.eq p{margin:0 auto;max-width:none}
+#sum{font-size:20px}
+.acts{justify-content:center;margin-top:14px}
+/* jadval */
+#jadval{background:var(--paper)}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.t{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px}
+.t>*{aspect-ratio:1;display:grid;place-items:center;font-size:clamp(13px,2vw,20px);font-weight:700;border-radius:5px}
+.t button{background:var(--soft)}
+.t button.in{background:#ffc93c;color:#14286b}
+.t button.li{background:#0b6f7a;color:#fff}
+.t button.me{background:var(--red);color:#fff}
+.big{font-size:clamp(40px,6vw,60px);font-weight:700;line-height:1.1;margin:0}
+.tips{display:grid;gap:8px;margin-top:18px}
+.tips button{text-align:start;display:flex;gap:14px;align-items:center;min-height:56px;font-weight:400;line-height:1.3}
+.tips b{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#0b6f7a;color:#fff;font-size:22px}
+/* oʻyin */
+#oyin{background:var(--sea);color:#fff;--btn:#ffc93c;--btnink:#14286b}
+#oyin :focus-visible{outline-color:#fff}
+.prog{display:flex;gap:4px;margin:18px 0;max-width:460px}
+.prog svg{flex:1;opacity:.3;filter:brightness(0) invert(1)}.prog svg.on{opacity:1;filter:none}
+.opts{display:flex;gap:12px;flex-wrap:wrap}
+.opts button{flex:1 1 84px;max-width:150px;min-height:84px;border-radius:20px;background:#fff;color:#14286b;font-size:36px}
+.opts button:disabled{opacity:.4;text-decoration:line-through;cursor:default}
+.opts button.ok{background:#ffc93c;opacity:1;text-decoration:none}
+#say{min-height:3em;margin-top:14px;font-size:19px}
+#hint{min-height:200px;display:grid;place-items:center}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}#hint{min-height:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="anor" viewBox="0 0 40 40"><path d="M14 9 12 1l5 3 3-4 3 4 5-3-2 8z" fill="#a3142e"/><circle cx="20" cy="23" r="16" fill="#d92b45"/><path d="M33 13.700a16 16 0 1 1-25 20 17 17 0 0 0 25-20z" fill="#a3142e"/><path d="M9.500 21a10.500 10.500 0 0 1 6-8" fill="none" stroke="#ff9aa6" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="lagan" viewBox="0 0 100 100"><circle cx="50" cy="52" r="47" fill="#0b1a4d" opacity=".25"/><circle cx="50" cy="49" r="47" fill="#fff"/><circle cx="50" cy="49" r="42.500" fill="none" stroke="#1f4fb8" stroke-width="5" stroke-dasharray="5 3.900"/><circle cx="50" cy="49" r="38.500" fill="#e6f6f6" stroke="#12919c" stroke-width="1.500"/></symbol>
+</defs></svg>
+
+<section id="lagan-bolim">
+<h1>Koʻpaytirish — teng guruhlarni sanash</h1>
+<div class="ctl">
+<div class="st"><button id="a-" aria-label="Laganni kamaytirish">−</button><output id="ao"></output><button id="a+" aria-label="Laganni koʻpaytirish">+</button><span>ta lagan</span></div>
+<div class="st"><button id="b-" aria-label="Anorni kamaytirish">−</button><output id="bo"></output><button id="b+" aria-label="Anorni koʻpaytirish">+</button><span>tadan anor</span></div>
+</div>
+<div class="stage"><div id="sc" class="groups"></div></div>
+<div class="eq" aria-live="polite"><b id="eq"></b><p id="sum"></p><p id="msg"></p></div>
+<div class="row acts"><button class="b" id="count">Birga sanaymiz</button><button class="b o" id="view" aria-pressed="false">Qatorga terish</button><button class="b o" id="swap">Aylantirish</button></div>
+</section>
+
+<section id="jadval">
+<h2>Jadvaldan katakni bosing</h2>
+<div class="two"><div class="t" id="t"></div>
+<div><p class="big" id="te"></p><p id="tx"></p><button class="b" id="show">Laganlarda koʻrish</button>
+<div class="tips" id="tips"></div></div></div>
+</section>
+
+<section id="oyin">
+<h2>Anor terish oʻyini</h2>
+<div class="row" id="lv" role="group" aria-label="Oʻyin darajasi"></div>
+<div class="prog" id="prog" role="img"></div>
+<div class="two"><div><p class="big" id="q"></p><p id="qs"></p><div class="opts" id="opts"></div><p id="say" aria-live="polite"></p>
+<div class="row"><button class="b o" id="help">Laganlarni koʻrsatish</button><button class="b" id="next" hidden>Keyingi savol</button></div></div>
+<div id="hint"></div></div>
+</section>
+
+<script>{
+const $=i=>document.getElementById(i),R=n=>Array.from({length:n},(_,i)=>i+1);
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const PAT=[[],[1],[2],[1,2],[2,2],[2,1,2],[3,3],[2,3,2],[3,2,3],[3,3,3],[3,4,3]];
+const plate=n=>{const p=PAT[n],d=n>9?17:n>4?20:23;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#lagan"/>${p.map((k,r)=>R(k).map(i=>`<use href="#anor" width="${d}" height="${d}" x="${50+(i-(k+1)/2)*d-d/2}" y="${49+(r-(p.length-1)/2)*d-d/2}"/>`).join('')).join('')}</svg>`};
+const cols=n=>n<4?n:n===4?2:n<7?3:n<9?4:5;
+const anor='<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#anor"/></svg>';
+const LV=[['Oson: 2, 5, 10',[2,5,10],10],['1 dan 5 gacha',[1,2,3,4,5],5],['Butun jadval',R(10),10]];
+
+const start=d=>{
+  // on — sanalgan guruhlar, bosilgan tartibda
+  let s=Object.assign({a:3,b:4,on:[0,1,2],rows:false,note:'',line:0,ta:3,tb:4},d?.s),timer=0;
+  let g=d?.g||null;
+  const stop=()=>{clearInterval(timer);timer=0;$('count').textContent='Birga sanaymiz'};
+
+  const draw=()=>{
+    const {a,b,on,rows}=s,all=on.length===a,sc=$('sc');
+    $('ao').textContent=a;$('bo').textContent=b;
+    $('a-').disabled=a<2;$('a+').disabled=a>9;$('b-').disabled=b<2;$('b+').disabled=b>9;
+    sc.className='groups '+(rows?'rows':'plates');
+    sc.style.setProperty('--c',cols(a));
+    sc.style.setProperty('--s',`min(56px,calc((90vw - 90px)/${Math.max(a,b)}))`);
+    // tugmalar soni oʻzgarmasa fokus saqlanadi
+    const key=a+'-'+b+rows;
+    if(sc.dataset.k!==key){sc.dataset.k=key;sc.innerHTML=R(a).map(i=>`<button class="g" data-i="${i-1}">${rows?anor.repeat(b):plate(b)}<i></i></button>`).join('')}
+    [...sc.children].forEach((e,i)=>{const k=on.indexOf(i);e.classList.toggle('on',k>=0);e.lastChild.textContent=k<0?'':(k+1)*b;
+      e.setAttribute('aria-label',`${i+1}-${rows?'qator':'lagan'}, ${b} ta anor`+(k<0?'':`, jami ${(k+1)*b}`))});
+    $('eq').textContent=`${a} × ${b} = ${all?a*b:'?'}`;
+    $('sum').textContent=on.length?`${on.map(()=>b).join(' + ')}${on.length>1?' = '+on.length*b:''}`:' ';
+    $('msg').textContent=s.note||(all?`${a} karra ${b} — ${a*b}. ${b} ni ${a} marta oldik.`:`Har bir ${rows?'qator':'lagan'}ni bosib, anorlarni qoʻshib boring.`);
+    $('view').setAttribute('aria-pressed',rows);
+  };
+  const set=(a,b)=>{stop();s={...s,a,b,on:[],note:''};draw()};
+  for(const [k,x,y] of [['a-',-1,0],['a+',1,0],['b-',0,-1],['b+',0,1]])$(k).onclick=()=>set(Math.min(10,Math.max(1,s.a+x)),Math.min(10,Math.max(1,s.b+y)));
+  $('sc').onclick=e=>{const t=e.target.closest('.g');if(!t)return;stop();const i=+t.dataset.i;s.note='';
+    s.on=s.on.length===s.a?[i]:s.on.includes(i)?s.on:[...s.on,i];draw()};
+  $('count').onclick=()=>{if(timer){stop();return}
+    s.on=[];s.note='';draw();$('count').textContent='Toʻxtatish';
+    timer=setInterval(()=>{s.on=[...s.on,R(s.a).find(i=>!s.on.includes(i-1))-1];if(s.on.length===s.a)stop();draw()},900)};
+  $('view').onclick=()=>{s.rows=!s.rows;s.note='';draw()};
+  let turning=false;
+  $('swap').onclick=async()=>{if(turning)return;turning=true;stop();
+    s.rows=true;s.on=[];s.note=' ';draw();
+    if(!calm.matches)try{await $('sc').animate([{rotate:'0deg'},{rotate:'90deg'}],{duration:800,easing:'ease-in-out'}).finished}catch{}
+    const {a,b}=s;s.a=b;s.b=a;s.on=R(b).map(i=>i-1);
+    s.note=a===b?`${a} × ${a}: aylantirsak ham bir xil chiqadi.`:`${a} × ${b} ham, ${b} × ${a} ham ${a*b}. Anorlar soni oʻzgarmadi.`;
+    turning=false;draw()};
+
+  // jadval
+  const T=$('t');
+  T.innerHTML='<span>×</span>'+R(10).map(j=>`<span>${j}</span>`).join('')+R(10).map(i=>`<span>${i}</span>`+R(10).map(j=>`<button data-a="${i}" data-b="${j}" aria-label="${i} karra ${j} — ${i*j}">${i*j}</button>`).join('')).join('');
+  const TIPS=[[1,'1 ga koʻpaytirsak, son oʻzgarmaydi.'],[2,'2 ga koʻpaytirish — sonni oʻziga qoʻshish.'],[5,'5 ga koʻpaytirsak, javob 0 yoki 5 bilan tugaydi.'],[10,'10 ga koʻpaytirsak, oxiriga 0 yozamiz.']];
+  $('tips').innerHTML=TIPS.map(([n,x])=>`<button data-n="${n}" aria-pressed="false"><b>×${n}</b><span>${x}</span></button>`).join('');
+  const table=()=>{const {ta,tb,line}=s;
+    for(const c of T.querySelectorAll('button')){const i=+c.dataset.a,j=+c.dataset.b;c.className=line?(i===line||j===line?'li':''):i===ta&&j===tb?'me':i<=ta&&j<=tb?'in':''}
+    for(const c of $('tips').children)c.setAttribute('aria-pressed',+c.dataset.n===line);
+    $('te').textContent=`${ta} × ${tb} = ${ta*tb}`;
+    $('tx').textContent=line?`×${line} javoblari yashil-koʻk rangda.`:`${ta} qator, har qatorda ${tb} tadan katak. Boʻyalgan kataklar — ${ta*tb} ta.`};
+  T.onclick=e=>{const c=e.target.closest('button');if(!c)return;s.ta=+c.dataset.a;s.tb=+c.dataset.b;s.line=0;table()};
+  $('tips').onclick=e=>{const c=e.target.closest('button');if(!c)return;s.line=s.line===+c.dataset.n?0:+c.dataset.n;table()};
+  $('show').onclick=()=>{s.rows=false;set(s.ta,s.tb);$('lagan-bolim').scrollIntoView({behavior:calm.matches?'auto':'smooth'})};
+
+  // oʻyin
+  const pick=x=>x[Math.floor(Math.random()*x.length)];
+  const ask=()=>{const [,A,m]=LV[g.lv];let a,b;
+    do{a=pick(A);b=pick(R(m))}while(g.seen.includes(a+'x'+b));
+    g.seen.push(a+'x'+b);
+    const r=a*b,o=new Set([r]);
+    for(const w of [r+b,r-b,r+a,r-a,a+b,r+1,r+2].sort(()=>Math.random()-.5))if(w>0&&o.size<3)o.add(w);
+    Object.assign(g,{a,b,o:[...o].sort((x,y)=>x-y),bad:[],ok:false,hint:!g.lv})};
+  const fresh=lv=>{g={lv,seen:[],n:0,first:0,end:false};ask()};
+  const game=()=>{
+    $('lv').innerHTML=LV.map((l,i)=>`<button class="b o" id="lv${i}" aria-pressed="${i===g.lv}">${l[0]}</button>`).join('');
+    LV.forEach((_,i)=>$('lv'+i).onclick=()=>{fresh(i);game();$('lv'+i).focus()});
+    $('prog').innerHTML=R(10).map(i=>anor.replace('<svg',`<svg class="${i<=g.n?'on':''}"`)).join('');
+    $('prog').setAttribute('aria-label',`10 ta anordan ${g.n} tasi terildi`);
+    const {a,b}=g;
+    $('opts').hidden=$('help').hidden=g.end;
+    $('next').hidden=!g.ok;
+    $('next').textContent=g.end?'Yana oʻynash':g.n>9?'Natijani koʻrish':'Keyingi savol';
+    if(g.end){$('q').textContent='Barakalla!';$('qs').textContent=`10 ta anorning hammasini terdingiz. ${g.first} tasini birinchi urinishda topdingiz.`;$('say').textContent='';$('hint').innerHTML='<div class="groups plates" style="--c:1"><div class="g on">'+plate(10)+'</div></div>';return}
+    $('q').textContent=`${a} × ${b} = ${g.ok?a*b:'?'}`;
+    $('qs').textContent=`${a} ta laganda ${b} tadan anor bor. Jami nechta?`;
+    $('opts').innerHTML=g.o.map(v=>`<button data-v="${v}" class="${g.ok&&v===a*b?'ok':''}" ${g.ok||g.bad.includes(v)?'disabled':''}>${v}</button>`).join('');
+    $('say').textContent=g.ok?`Toʻgʻri! ${a} karra ${b} — ${a*b}.`:g.bad.length?`${g.bad.at(-1)} emas. Laganlarni ${b} tadan sanab koʻring.`:'';
+    $('help').hidden=g.hint;
+    $('hint').innerHTML=g.hint?`<div class="groups plates" style="--c:${cols(a)}">${(plate(b)&&`<div class="g on">${plate(b)}</div>`).repeat(a)}</div>`:''};
+  $('opts').onclick=e=>{const c=e.target.closest('button');if(!c||g.ok)return;const v=+c.dataset.v;
+    if(v===g.a*g.b){g.ok=true;g.n++;if(!g.bad.length)g.first++;game();$('next').focus({preventScroll:true})}else{g.bad.push(v);g.hint=true;game();$('opts').querySelector('button:not(:disabled)').focus({preventScroll:true})}};
+  $('help').onclick=()=>{g.hint=true;game()};
+  $('next').onclick=()=>{if(g.end)fresh(g.lv);else if(g.n>9)g.end=true;else ask();game()};
+
+  if(!g)fresh(0);
+  draw();table();game();
+  window.claude?.hot?.snapshot?.(()=>({s:{...s,note:s.note.trim()},g}));
+};
+const h=window.claude?.hot;h?.ready?h.ready(start):start(h?.data??{});
+}</script>
+</body></html>
